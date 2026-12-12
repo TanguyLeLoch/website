@@ -14,6 +14,7 @@
     p, ul { margin: .6rem 0; }
     .meta { color: #6b6963; font-size: .9rem; }
     a { color: #b8430f; }
+    button { font: inherit; color: #b8430f; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
     nav { margin-bottom: 2.5rem; font-size: .9rem; }
   </style>
 </head>
@@ -49,7 +50,17 @@
   <p>This policy may be updated. The date at the top of this page shows the latest revision.</p>
 
   <h2>Contact</h2>
-  <p>Tanguy Le Loch — <a href="mailto:lelochtanguy@gmail.com">lelochtanguy@gmail.com</a></p>
+  <p>Tanguy Le Loch — <button type="button" id="reveal">Show email address</button><noscript>enable JavaScript to see the email address</noscript></p>
+  <script>
+    document.getElementById('reveal').addEventListener('click', function () {
+      var a = ['com', 'gmail', 'lelochtanguy'];
+      var m = a[2] + String.fromCharCode(64) + a[1] + '.' + a[0];
+      var l = document.createElement('a');
+      l.href = 'mai' + 'lto:' + m;
+      l.textContent = m;
+      this.replaceWith(l);
+    });
+  </script>
 </main>
 </body>
 </html>
